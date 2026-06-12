@@ -1,0 +1,40 @@
+import api from "../api/axios";
+
+export const obtenerProductos = async () => {
+  const { data } = await api.get("/productos");
+  return data;
+};
+
+export const obtenerProducto = async (id) => {
+  const { data } = await api.get(`/productos/${id}`);
+  return data;
+};
+
+export const crearProducto = async (producto) => {
+  const { data } = await api.post(
+    "/productos",
+    producto
+  );
+
+  return data;
+};
+
+export const actualizarProducto = async (
+  id,
+  producto
+) => {
+  const { data } = await api.patch(
+    `/productos/${id}`,
+    producto
+  );
+
+  return data;
+};
+
+export const eliminarProducto = async (id) => {
+  const { data } = await api.delete(
+    `/productos/${id}`
+  );
+
+  return data;
+};
